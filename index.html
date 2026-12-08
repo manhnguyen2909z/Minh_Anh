@@ -1,1197 +1,228 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Khảo Sát Bí Mật</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:"Noto Serif", Georgia, "Times New Roman", serif;
-}
-
-body{
-    min-height:100vh;
-    background:linear-gradient(
-        135deg,
-        #1c1c1c,
-        #3a2f1b
-    );
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-
-
-.container{
-
-    width:500px;
-    max-width:90%;
-
-    background:#faf6ee;
-
-    padding:35px;
-
-    border-radius:8px;
-
-    border:1px solid #c9a227;
-
-    box-shadow:
-    0 20px 50px rgba(0,0,0,.4);
-
-    animation:show .5s ease;
-
-}
-
-
-@keyframes show{
-
-    from{
-        opacity:0;
-        transform:translateY(30px);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Một Chút Về Chúng Mình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Noto Serif", Georgia, serif; }
+    body {
+      min-height: 100vh; padding: 24px 0;
+      background: linear-gradient(135deg, #25151d, #563044);
+      display: flex; justify-content: center; align-items: center;
+      color: #33242b;
     }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
+    .container {
+      width: 520px; max-width: 92%; background: #fff9f5; padding: 34px;
+      border-radius: 12px; border: 1px solid #d9a7b6;
+      box-shadow: 0 20px 55px rgba(0,0,0,.35);
+      animation: show .5s ease;
     }
-
-}
-
-
-.title{
-
-    text-align:center;
-
-    color:#8a6d1f;
-
-    font-size:30px;
-
-    letter-spacing:1px;
-
-    margin-bottom:6px;
-
-    font-weight:normal;
-
-}
-
-
-.title-underline{
-
-    width:60px;
-
-    height:2px;
-
-    background:#c9a227;
-
-    margin:0 auto 20px auto;
-
-}
-
-
-.subtitle{
-
-    text-align:center;
-
-    color:#555;
-
-    line-height:1.6;
-
-    margin-bottom:30px;
-
-    font-style:italic;
-
-}
-
-
-/* progress */
-
-.progress-box{
-
-    margin-bottom:25px;
-
-}
-
-
-.progress-text{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    font-size:13px;
-
-    color:#8a6d1f;
-
-    letter-spacing:.5px;
-
-    margin-bottom:8px;
-
-}
-
-
-.progress{
-
-    width:100%;
-
-    height:4px;
-
-    background:#e7dfc9;
-
-    border-radius:2px;
-
-    overflow:hidden;
-
-}
-
-
-.progress-bar{
-
-    height:100%;
-
-    width:0%;
-
-    background:#c9a227;
-
-    transition:.5s;
-
-}
-
-
-
-/* question */
-
-
-.question{
-
-    display:none;
-
-    animation:fade .4s;
-
-}
-
-
-.question.active{
-
-    display:block;
-
-}
-
-
-
-@keyframes fade{
-
-    from{
-
-        opacity:0;
-        transform:translateX(30px);
-
-    }
-
-    to{
-
-        opacity:1;
-        transform:translateX(0);
-
-    }
-
-}
-
-
-
-.question h2{
-
-    font-size:19px;
-
-    font-weight:normal;
-
-    margin-bottom:20px;
-
-    color:#2b2b2b;
-
-}
-
-
-
-.option{
-
-    display:block;
-
-    padding:14px 16px;
-
-    margin:10px 0;
-
-    background:#ffffff;
-
-    border-radius:4px;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-    border:1px solid #ddd2b0;
-
-    color:#333;
-
-}
-
-
-
-.option:hover{
-
-    transform:translateX(4px);
-
-    border-color:#c9a227;
-
-}
-
-
-
-.option input{
-
-    margin-right:10px;
-
-    accent-color:#c9a227;
-
-}
-
-
-
-.option:has(input:checked){
-
-    border-color:#c9a227;
-
-    background:#fbf3dd;
-
-}
-
-
-/* câu hỏi tự nhập */
-
-.text-answer{
-
-    width:100%;
-
-    min-height:110px;
-
-    padding:14px 16px;
-
-    border:1px solid #ddd2b0;
-
-    border-radius:4px;
-
-    background:#ffffff;
-
-    color:#333;
-
-    font-size:16px;
-
-    resize:vertical;
-
-    outline:none;
-
-    transition:.3s;
-
-}
-
-
-.text-answer:focus{
-
-    border-color:#c9a227;
-
-    background:#fbf3dd;
-
-}
-
-
-.text-answer::placeholder{
-
-    color:#aaa;
-
-    font-style:italic;
-
-}
-
-
-
-/* button */
-
-
-button{
-
-    width:100%;
-
-    padding:14px;
-
-    margin-top:25px;
-
-    border:1px solid #c9a227;
-
-    border-radius:4px;
-
-    background:#1c1c1c;
-
-    color:#e8cf7c;
-
-    font-size:16px;
-
-    letter-spacing:1px;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-}
-
-
-button:hover{
-
-    background:#c9a227;
-
-    color:#1c1c1c;
-
-}
-
-
-
-/* result */
-
-
-.result{
-
-    display:none;
-
-    text-align:center;
-
-}
-
-
-.result h1{
-
-    color:#8a6d1f;
-
-    font-weight:normal;
-
-    margin-bottom:20px;
-
-}
-
-
-
-.loading{
-
-    font-size:16px;
-
-    margin:20px;
-
-    color:#555;
-
-    font-style:italic;
-
-}
-
-
-
-.loader{
-
-    height:4px;
-
-    width:100%;
-
-    background:#e7dfc9;
-
-    border-radius:2px;
-
-    overflow:hidden;
-
-}
-
-
-.loader span{
-
-    display:block;
-
-    height:100%;
-
-    width:0%;
-
-    background:#c9a227;
-
-    animation:load 4s forwards;
-
-}
-
-
-
-@keyframes load{
-
-    from{
-        width:0;
-    }
-
-    to{
-        width:100%;
-    }
-
-}
-
-.score{
-
-    font-size:42px;
-
-    color:#8a6d1f;
-
-    font-weight:normal;
-
-    letter-spacing:1px;
-
-    margin:20px;
-
-}
-
-
-
-.choice-btn{
-
-    margin-top:15px;
-
-    display:flex;
-
-    gap:15px;
-
-}
-
-
-.choice-btn button{
-
-    flex:1;
-
-}
-
-
-.no-btn{
-
-    background:#faf6ee;
-
-    color:#8a6d1f;
-
-}
-
-.no-btn:hover{
-
-    background:#e7dfc9;
-
-    color:#1c1c1c;
-
-}
-</style>
-
+    @keyframes show { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .eyebrow { text-align: center; color: #a34e6c; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .title { text-align: center; color: #9b4564; font-size: 29px; font-weight: 600; margin-bottom: 8px; }
+    .title-underline { width: 66px; height: 2px; background: #d68ca5; margin: 0 auto 18px; }
+    .subtitle { text-align: center; color: #705b63; line-height: 1.8; margin-bottom: 28px; font-style: italic; }
+    .progress-box { margin-bottom: 25px; }
+    .progress-text { display: flex; justify-content: space-between; color: #9b4564; font-size: 13px; margin-bottom: 8px; }
+    .progress { width: 100%; height: 5px; background: #f0dfe5; border-radius: 5px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0; background: #bd6684; transition: .35s; }
+    .question { display: none; animation: fade .35s ease; }
+    .question.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+    .question h2 { font-size: 19px; font-weight: 600; line-height: 1.6; margin-bottom: 18px; color: #392a31; }
+    .hint { font-size: 13px; color: #927b84; margin: -8px 0 15px; line-height: 1.5; }
+    .option { display: block; padding: 13px 15px; margin: 10px 0; background: #fff; border: 1px solid #ead5dd; border-radius: 7px; cursor: pointer; transition: .2s; color: #493740; line-height: 1.5; }
+    .option:hover { transform: translateX(3px); border-color: #bd6684; }
+    .option:has(input:checked) { border-color: #bd6684; background: #fff0f5; }
+    .option input { margin-right: 9px; accent-color: #a34e6c; }
+    .text-answer { width: 100%; min-height: 112px; padding: 13px 15px; border: 1px solid #ead5dd; border-radius: 7px; background: white; color: #493740; font-size: 15px; resize: vertical; outline: none; line-height: 1.6; }
+    .text-answer:focus { border-color: #bd6684; background: #fffafd; }
+    button { width: 100%; padding: 13px; margin-top: 22px; border: 1px solid #a34e6c; border-radius: 7px; background: #8f3f5d; color: #fff7fa; font-size: 15px; letter-spacing: .4px; cursor: pointer; transition: .2s; }
+    button:hover { background: #713149; }
+    .result { display: none; text-align: center; }
+    .result h1 { color: #9b4564; font-weight: 600; font-size: 27px; margin-bottom: 16px; }
+    .result p { font-size: 16px; line-height: 1.9; color: #493740; }
+    .heart { font-size: 36px; margin: 8px 0 16px; }
+    .result-actions { display: flex; gap: 12px; margin-top: 18px; }
+    .result-actions button { flex: 1; margin-top: 0; }
+    .secondary { background: #fff9f5; color: #8f3f5d; }
+    .secondary:hover { background: #f7e8ee; color: #713149; }
+    .small-note { margin-top: 18px; color: #9b8790; font-size: 12px; line-height: 1.6; }
+    @media (max-width: 480px) { .container { padding: 25px 20px; } .title { font-size: 25px; } .question h2 { font-size: 17px; } }
+  </style>
 </head>
-
-
 <body>
-
-
-<div class="container">
-
-
-<h1 class="title">
-Khảo Sát Bí Mật
-</h1>
-
-<div class="title-underline"></div>
-
-
-<p class="subtitle">
-Gửi Phuong Anh Hoang,
-<br>
-vài câu hỏi nhỏ thôi, trả lời thật lòng nhé.
-</p>
-
-
-
-<div class="progress-box">
-
-
-<div class="progress-text">
-
-<span id="count">
-Câu 1/5
-</span>
-
-<span>
-Bí mật
-</span>
-
-</div>
-
-
-<div class="progress">
-
-<div class="progress-bar" id="progressBar"></div>
-
-</div>
-
-
-</div>
-
-
-
-<!-- câu hỏi -->
-
-
-<div id="survey">
-
-
-<div class="question active">
-
-
-<h2>
-1. Khi đang giận, bạn muốn người kia làm gì?
-</h2>
-
-
-<label class="option">
-
-<input type="radio" name="q1" value="Im lặng ở bên cạnh">
-
-Im lặng ở bên cạnh, không nói gì
-
-</label>
-
-
-<label class="option">
-
-<input type="radio" name="q1" value="Xin lỗi ngay">
-
-Chủ động xin lỗi ngay
-
-</label>
-
-
-<label class="option">
-
-<input type="radio" name="q1" value="Để yên một lúc">
-
-Để bạn yên một lúc rồi mới nói chuyện
-
-</label>
-
-
-</div>
-
-
-
-
-<div class="question">
-
-
-<h2>
-2. Cách xin lỗi nào khiến bạn dễ nguôi giận nhất?
-</h2>
-
-
-<label class="option">
-
-<input type="radio" name="q2" value="Nhắn tin thật lòng">
-
-Một tin nhắn dài, thật lòng
-
-</label>
-
-
-<label class="option">
-
-<input type="radio" name="q2" value="Hành động cụ thể">
-
-Một hành động cụ thể, ví dụ mang đồ ăn tới
-
-</label>
-
-
-<label class="option">
-
-<input type="radio" name="q2" value="Gặp trực tiếp">
-
-Gặp trực tiếp để nói chuyện
-
-</label>
-
-
-</div>
-
-
-
-
-<div class="question">
-
-
-<h2>
-3. Nếu được rủ đi đâu đó để làm hoà, bạn thích?
-</h2>
-
-
-<label class="option">
-
-<input type="radio" name="q3" value="Ăn kem">
-
-Đi ăn kem
-
-</label>
-
-
-<label class="option">
-
-<input type="radio" name="q3" value="Đi dạo">
-
-Đi dạo, hóng gió
-
-</label>
-
-
-<label class="option">
-
-<input type="radio" name="q3" value="Xem phim ở nhà">
-
-Ở nhà xem phim cùng nhau
-
-</label>
-
-
-</div>
-
-
-
-
-<div class="question">
-
-
-<h2>
-4. Điều gì khiến bạn thấy người kia thực sự hối lỗi?
-</h2>
-
-
-<label class="option">
-
-<input type="radio" name="q4" value="Nhận sai rõ ràng">
-
-Nhận sai rõ ràng, không đổ lỗi ngược
-
-</label>
-
-
-<label class="option">
-
-<input type="radio" name="q4" value="Thay đổi hành động">
-
-Thay đổi hành động sau đó
-
-</label>
-
-
-<label class="option">
-
-<input type="radio" name="q4" value="Kiên nhẫn chờ">
-
-Kiên nhẫn chờ, không thúc ép
-
-</label>
-
-
-</div>
-
-
-
-
-<div class="question">
-
-
-<h2>
-5. Bạn đang giận vì điều gì? Nói ra để người kia hiểu hơn nhé.
-</h2>
-
-
-<textarea
-class="text-answer"
-name="q5"
-id="q5"
-placeholder="Viết vài dòng bất kỳ..."
-></textarea>
-
-
-</div>
-
-
-
-<button id="nextBtn">
-Tiếp tục
-</button>
-
-
-</div>
-
-
-
-<!-- kết quả -->
-
-<div class="result" id="result">
-
-
-<h1>
-Đang phân tích...
-</h1>
-
-
-<div class="loading">
-
-Đang đọc câu trả lời của Phuong Anh Hoang...
-
-</div>
-
-
-<div class="loader">
-
-<span></span>
-
-</div>
-
-
-</div>
-
-
-
-</div>
-
-<script>
-
-const questions = document.querySelectorAll(".question");
-
-const nextBtn = document.getElementById("nextBtn");
-
-const progressBar = document.getElementById("progressBar");
-
-const countText = document.getElementById("count");
-
-const survey = document.getElementById("survey");
-
-const result = document.getElementById("result");
-
-
-
-let currentQuestion = 0;
-
-
-// lưu câu trả lời
-
-let answers = {};
-
-
-
-// cập nhật thanh tiến trình
-
-function updateProgress(){
-
-    let percent = ((currentQuestion) / questions.length) * 100;
-
-    progressBar.style.width = percent + "%";
-
-
-    countText.innerText =
-        `Câu ${currentQuestion + 1}/${questions.length}`;
-
-}
-
-
-
-
-updateProgress();
-
-
-
-
-// nút tiếp tục
-
-nextBtn.addEventListener("click",()=>{
-
-
-    const current =
-        questions[currentQuestion];
-
-
-    // câu hỏi dạng tự nhập (textarea)
-
-    const textInput =
-        current.querySelector("textarea");
-
-
-    if(textInput){
-
-
-        // câu tự nhập, không bắt buộc nhập mới cho qua
-        // nếu muốn bắt buộc, bỏ comment 3 dòng dưới
-
-        // if(textInput.value.trim() === ""){
-        //     alert("Bạn viết vài dòng trước nhé.");
-        //     return;
-        // }
-
-
-        answers[
-            `q${currentQuestion + 1}`
-        ] = textInput.value.trim();
-
-
+  <main class="container">
+    <div class="eyebrow">Một chiếc khảo sát nhỏ dành riêng cho</div>
+    <h1 class="title">Minh Ánh iu ❤️</h1>
+    <div class="title-underline"></div>
+    <p class="subtitle">Có vài điều dễ thương về chúng mình mà mình muốn hiểu thêm. Minh Ánh trả lời thật lòng nhé!</p>
+
+    <div class="progress-box">
+      <div class="progress-text">
+        <span id="count">Câu 1/5</span>
+        <span>Chuyện của chúng mình ♡</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <section id="survey">
+      <div class="question active">
+        <h2>1. Điều gì khiến Minh Ánh cảm thấy được yêu thương nhất?</h2>
+        <p class="hint">Chọn điều làm bạn thấy ấm áp nhất nhé.</p>
+        <label class="option"><input type="radio" name="q1" value="Được quan tâm từ những điều nhỏ nhất"> Được quan tâm từ những điều nhỏ nhất mỗi ngày</label>
+        <label class="option"><input type="radio" name="q1" value="Được dành thời gian bên nhau"> Được dành thời gian trọn vẹn bên nhau</label>
+        <label class="option"><input type="radio" name="q1" value="Những lời nói yêu thương"> Được nghe những lời nói yêu thương và động viên</label>
+        <label class="option"><input type="radio" name="q1" value="Những hành động chăm sóc"> Được chăm sóc bằng những hành động thiết thực</label>
+      </div>
+
+      <div class="question">
+        <h2>2. Nếu có một buổi hẹn hò chỉ dành cho hai đứa, Minh Ánh thích điều gì?</h2>
+        <p class="hint">Không cần cầu kỳ, miễn là vui cùng nhau.</p>
+        <label class="option"><input type="radio" name="q2" value="Đi ăn một món thật ngon"> Đi ăn một món thật ngon rồi cùng khám phá phố phường</label>
+        <label class="option"><input type="radio" name="q2" value="Xem phim và ăn vặt"> Xem phim, ăn vặt và ở cạnh nhau</label>
+        <label class="option"><input type="radio" name="q2" value="Đi dạo và trò chuyện"> Đi dạo, ngắm phố và kể nhau nghe đủ chuyện</label>
+        <label class="option"><input type="radio" name="q2" value="Một chuyến đi ngắn"> Một chuyến đi ngắn để có thêm kỷ niệm</label>
+      </div>
+
+      <div class="question">
+        <h2>3. Khi Minh Ánh có một ngày không vui, bạn mong người ấy làm gì?</h2>
+        <label class="option"><input type="radio" name="q3" value="Lắng nghe và để mình chia sẻ"> Lắng nghe mình kể hết mọi chuyện</label>
+        <label class="option"><input type="radio" name="q3" value="Ở bên cạnh và ôm mình"> Ở bên cạnh, ôm mình một cái thật lâu</label>
+        <label class="option"><input type="radio" name="q3" value="Rủ mình làm điều vui vẻ"> Rủ mình làm điều gì đó vui vẻ để đổi tâm trạng</label>
+        <label class="option"><input type="radio" name="q3" value="Cho mình chút không gian"> Cho mình chút không gian, nhưng vẫn quan tâm</label>
+      </div>
+
+      <div class="question">
+        <h2>4. Theo Minh Ánh, điều gì quan trọng nhất để một mối quan hệ lâu dài?</h2>
+        <label class="option"><input type="radio" name="q4" value="Tin tưởng và thành thật"> Tin tưởng và thành thật với nhau</label>
+        <label class="option"><input type="radio" name="q4" value="Biết lắng nghe và thấu hiểu"> Biết lắng nghe, tôn trọng và thấu hiểu</label>
+        <label class="option"><input type="radio" name="q4" value="Cùng cố gắng và trưởng thành"> Cùng cố gắng và trưởng thành qua từng ngày</label>
+        <label class="option"><input type="radio" name="q4" value="Luôn dành thời gian cho nhau"> Dù bận đến đâu vẫn dành thời gian cho nhau</label>
+      </div>
+
+      <div class="question">
+        <h2>5. Có điều gì Minh Ánh muốn hai đứa mình làm cùng nhau trong thời gian tới không?</h2>
+        <p class="hint">Có thể là một nơi muốn đi, một món muốn ăn hoặc một điều muốn thử. Cứ viết tự nhiên nhé.</p>
+        <textarea class="text-answer" name="q5" id="q5" placeholder="Điều mình muốn chúng ta cùng làm là..."></textarea>
+      </div>
+
+      <button id="nextBtn" type="button">Tiếp tục</button>
+    </section>
+
+    <section class="result" id="result">
+      <div class="heart">💗</div>
+      <h1>Một chút về chúng mình</h1>
+      <p id="resultMessage"></p>
+      <div class="result-actions">
+        <button type="button" id="acceptBtn">Mình cùng thực hiện nhé ❤️</button>
+        <button type="button" class="secondary" id="backBtn">Đọc lại câu trả lời</button>
+      </div>
+      <div class="small-note">Cảm ơn Minh Ánh iu đã dành thời gian trả lời. Điều quan trọng nhất không phải câu trả lời hoàn hảo, mà là hai đứa luôn muốn hiểu nhau hơn.</div>
+    </section>
+  </main>
+
+  <script>
+    const questions = document.querySelectorAll(".question");
+    const nextBtn = document.getElementById("nextBtn");
+    const progressBar = document.getElementById("progressBar");
+    const countText = document.getElementById("count");
+    const survey = document.getElementById("survey");
+    const result = document.getElementById("result");
+    const answers = {};
+    let currentQuestion = 0;
+
+    function updateProgress() {
+      const percent = (currentQuestion / questions.length) * 100;
+      progressBar.style.width = percent + "%";
+      countText.textContent = `Câu ${currentQuestion + 1}/${questions.length}`;
     }
 
-    else{
+    function sendToGoogleSheet() {
+      const url = "https://script.google.com/macros/s/AKfycbwBbThksN_rdlBVXonYbF36qz84AHw-1RJkaDt2gwdbXnH8LTfbGFnIenvfusRUeLUcpA/exec";
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(answers)
+      }).catch(error => console.error("Không gửi được câu trả lời:", error));
+    }
 
+    nextBtn.addEventListener("click", () => {
+      const current = questions[currentQuestion];
+      const textInput = current.querySelector("textarea");
 
-        const checked =
-            current.querySelector(
-                "input[type='radio']:checked"
-            );
-
-
-
-        // chưa chọn đáp án
-
-        if(!checked){
-
-            alert("Phuong Anh Hoang chọn một đáp án trước nhé.");
-
-            return;
-
+      if (textInput) {
+        answers[`q${currentQuestion + 1}`] = textInput.value.trim();
+      } else {
+        const checked = current.querySelector("input[type='radio']:checked");
+        if (!checked) {
+          alert("Minh Ánh iu chọn một đáp án nhé ❤️");
+          return;
         }
+        answers[`q${currentQuestion + 1}`] = checked.value;
+      }
 
+      current.classList.remove("active");
+      currentQuestion++;
 
-
-        // lưu câu trả lời
-
-        answers[
-            `q${currentQuestion + 1}`
-        ] = checked.value;
-
-
-    }
-
-
-
-
-    // chuyển câu tiếp theo
-
-    current.classList.remove("active");
-
-    currentQuestion++;
-
-
-
-    if(currentQuestion < questions.length){
-
-
-        questions[currentQuestion]
-        .classList.add("active");
-
-
+      if (currentQuestion < questions.length) {
+        questions[currentQuestion].classList.add("active");
         updateProgress();
-
-
-        if(currentQuestion === questions.length - 1){
-
-            nextBtn.innerHTML =
-            "Xem kết quả";
-
+        if (currentQuestion === questions.length - 1) {
+          nextBtn.textContent = "Xem lời nhắn 💌";
         }
-
-
-    }
-
-    else{
-
-
+      } else {
         showResult();
+      }
+    });
 
+    function showResult() {
+      sendToGoogleSheet();
+      survey.style.display = "none";
+      result.style.display = "block";
+      progressBar.style.width = "100%";
 
+      let dateIdea = "một buổi hẹn hò thật vui và có thật nhiều thời gian dành cho nhau";
+      if (answers.q2) dateIdea = answers.q2.toLowerCase();
+
+      const care = answers.q1 ? answers.q1.toLowerCase() : "những điều nhỏ bé mỗi ngày";
+      const support = answers.q3 ? answers.q3.toLowerCase() : "ở bên cạnh và lắng nghe nhau";
+      const future = answers.q5
+        ? `Mình cũng muốn ghi nhớ điều Minh Ánh mong muốn: “${escapeHtml(answers.q5)}”.`
+        : "Khi nào nghĩ ra điều muốn làm cùng nhau, mình sẽ cùng lên kế hoạch nhé.";
+
+      document.getElementById("resultMessage").innerHTML =
+        `Qua những câu trả lời của Minh Ánh, mình hiểu rằng bạn cảm thấy được yêu thương qua <b>${escapeHtml(care)}</b>.<br><br>` +
+        `Một buổi hẹn hò mà bạn thích có thể là <b>${escapeHtml(dateIdea)}</b>. Khi không vui, điều bạn cần là <b>${escapeHtml(support)}</b>.<br><br>` +
+        `${future}<br><br>` +
+        `Mình không mong hai đứa lúc nào cũng hoàn hảo. Chỉ mong chúng ta luôn chân thành, biết lắng nghe và chọn cùng nhau cố gắng. <b>Cảm ơn Minh Ánh iu vì đã là một phần đặc biệt trong câu chuyện này. ❤️</b>`;
     }
 
-
-
-});
-
-
-
-function sendToGoogleSheet(){
-
-
-const url =
-"https://script.google.com/macros/s/AKfycbwBbThksN_rdlBVXonYbF36qz84AHw-1RJkaDt2gwdbXnH8LTfbGFnIenvfusRUeLUcpA/exec";
-
-
-
-fetch(url,{
-
-    method:"POST",
-
-    mode:"no-cors",
-
-    body:JSON.stringify(answers)
-
-})
-
-.catch(err=>{
-
-    console.log(
-        "Lỗi:",
-        err
-    );
-
-});
-
-
-}
-
-function showResult(){
-
-    sendToGoogleSheet();
-
-
-    survey.style.display="none";
-
-
-    result.style.display="block";
-
-
-
-    progressBar.style.width="100%";
-
-
-
-    // gợi ý phương án làm hoà dựa theo câu trả lời
-
-    let suggestion =
-        "một cây kem và một lời xin lỗi thật lòng";
-
-
-    if(answers.q3 === "Ăn kem")
-        suggestion =
-        "cùng nhau đi ăn kem, chuyện gì rồi cũng dễ nói hơn";
-
-
-    if(answers.q3 === "Đi dạo")
-        suggestion =
-        "một buổi đi dạo hóng gió, để mọi thứ chậm lại một chút";
-
-
-    if(answers.q3 === "Xem phim ở nhà")
-        suggestion =
-        "một buổi xem phim ở nhà, không cần nói nhiều cũng hiểu nhau";
-
-
-
-
-    result.innerHTML = `
-
-    <h1>
-    Đang phân tích...
-    </h1>
-
-
-    <div class="loading"
-    id="loadingText">
-
-    Đang đọc câu trả lời...
-
-    </div>
-
-
-    <div class="loader">
-
-        <span></span>
-
-    </div>
-
-
-    `;
-
-
-
-    let messages=[
-
-        "Đang đọc câu trả lời của Phuong Anh Hoang...",
-
-        "Đang tìm cách làm hoà phù hợp nhất...",
-
-        "Đang chuẩn bị lời xin lỗi...",
-
-        "Hoàn thành"
-
-    ];
-
-
-
-    let index=0;
-
-
-    let timer=setInterval(()=>{
-
-
-        document.getElementById(
-            "loadingText"
-        ).innerText=messages[index];
-
-
-        index++;
-
-
-        if(index>=messages.length){
-
-
-            clearInterval(timer);
-
-
-
-            setTimeout(()=>{
-
-
-                showFinal(suggestion);
-
-
-
-            },800);
-
-
-        }
-
-
-
-    },1000);
-
-
-
-}
-function showFinal(suggestion){
-
-
-
-result.innerHTML = `
-
-
-<h1>
-Kết quả
-</h1>
-
-
-<p style="
-font-size:19px;
-line-height:1.7;
-color:#333;
-">
-
-
-Cảm ơn Phuong Anh Hoang đã trả lời thật lòng.
-
-
-<br><br>
-
-
-Dựa trên những gì bạn vừa chia sẻ, có lẽ điều bạn cần lúc này là
-
-<b>
-
-${suggestion}
-
-</b>.
-
-
-<br><br>
-
-
-
-Người tạo khảo sát này chỉ muốn nói một điều:
-
-
-<br><br>
-
-
-<b style="color:#8a6d1f">
-
-"Mình xin lỗi. Cho mình một cơ hội để làm hoà nhé?"
-
-</b>
-
-
-</p>
-
-
-
-<div class="choice-btn">
-
-
-<button onclick="
-acceptLove()
-">
-
-Được, làm hoà nhé
-
-</button>
-
-
-
-<button 
-class="no-btn"
-onclick="
-thinkMore()
-">
-
-Để mình suy nghĩ
-
-</button>
-
-
-</div>
-
-
-`;
-
-
-
-}
-
-
-
-
-function acceptLove(){
-
-
-alert(
-"Cảm ơn Phuong Anh Hoang. Mình sẽ mang kem tới ngay bây giờ."
-);
-
-
-}
-
-
-
-
-function thinkMore(){
-
-
-alert(
-"Không sao, mình vẫn chờ. Khi nào sẵn sàng thì cho mình biết nhé."
-);
-
-
-}
-
-
-</script>
-
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[char]);
+    }
+
+    document.getElementById("acceptBtn").addEventListener("click", () => {
+      alert("Vậy mình cùng tạo thêm thật nhiều kỷ niệm đẹp nhé, Minh Ánh iu! ❤️");
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      result.style.display = "none";
+      survey.style.display = "block";
+      currentQuestion = questions.length - 1;
+      questions.forEach((question, index) => {
+        question.classList.toggle("active", index === currentQuestion);
+      });
+      nextBtn.textContent = "Xem lời nhắn 💌";
+      updateProgress();
+    });
+
+    updateProgress();
+  </script>
 </body>
 </html>
