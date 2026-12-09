@@ -59,7 +59,7 @@
     <div class="eyebrow">Một chiếc khảo sát nhỏ dành riêng cho</div>
     <h1 class="title">Minh Ánh iu ❤️</h1>
     <div class="title-underline"></div>
-    <p class="subtitle">Có vài điều dễ thương về chúng mình mà mình muốn hiểu thêm. Minh Ánh trả lời thật lòng nhé!</p>
+    <p class="subtitle">Có vài điều về hai đứa mà anh muốn hiểu thêm. Minh Ánh trả lời thật lòng nhé!</p>
 
     <div class="progress-box">
       <div class="progress-text">
@@ -97,7 +97,7 @@
       </div>
 
       <div class="question">
-        <h2>4. Theo Minh Ánh, điều gì quan trọng nhất để một mối quan hệ lâu dài?</h2>
+        <h2>4. Theo Minh Ánh, điều gì quan trọng nhất để tình yêu của hai đứa lâu dài?</h2>
         <label class="option"><input type="radio" name="q4" value="Tin tưởng và thành thật"> Tin tưởng và thành thật với nhau</label>
         <label class="option"><input type="radio" name="q4" value="Biết lắng nghe và thấu hiểu"> Biết lắng nghe, tôn trọng và thấu hiểu</label>
         <label class="option"><input type="radio" name="q4" value="Cùng cố gắng và trưởng thành"> Cùng cố gắng và trưởng thành qua từng ngày</label>
@@ -105,9 +105,9 @@
       </div>
 
       <div class="question">
-        <h2>5. Có điều gì Minh Ánh muốn hai đứa mình làm cùng nhau trong thời gian tới không?</h2>
+        <h2>5. Có điều gì Minh Ánh muốn anh và em cùng làm trong thời gian tới không?</h2>
         <p class="hint">Có thể là một nơi muốn đi, một món muốn ăn hoặc một điều muốn thử. Cứ viết tự nhiên nhé.</p>
-        <textarea class="text-answer" name="q5" id="q5" placeholder="Điều mình muốn chúng ta cùng làm là..."></textarea>
+        <textarea class="text-answer" name="q5" id="q5" placeholder="Điều em muốn anh và em cùng làm là..."></textarea>
       </div>
 
       <button id="nextBtn" type="button">Tiếp tục</button>
@@ -118,10 +118,10 @@
       <h1>Một chút về chúng mình</h1>
       <p id="resultMessage"></p>
       <div class="result-actions">
-        <button type="button" id="acceptBtn">Mình cùng thực hiện nhé ❤️</button>
+        <button type="button" id="acceptBtn">Anh và em cùng thực hiện nhé ❤️</button>
         <button type="button" class="secondary" id="backBtn">Đọc lại câu trả lời</button>
       </div>
-      <div class="small-note">Cảm ơn Minh Ánh iu đã dành thời gian trả lời. Điều quan trọng nhất không phải câu trả lời hoàn hảo, mà là hai đứa luôn muốn hiểu nhau hơn.</div>
+      <div class="small-note">Cảm ơn Minh Ánh iu đã dành thời gian trả lời. Điều quan trọng nhất không phải câu trả lời hoàn hảo, mà là anh và em luôn muốn hiểu nhau hơn.</div>
     </section>
   </main>
 
@@ -191,14 +191,14 @@
       const care = answers.q1 ? answers.q1.toLowerCase() : "những điều nhỏ bé mỗi ngày";
       const support = answers.q3 ? answers.q3.toLowerCase() : "ở bên cạnh và lắng nghe nhau";
       const future = answers.q5
-        ? `Mình cũng muốn ghi nhớ điều Minh Ánh mong muốn: “${escapeHtml(answers.q5)}”.`
+        ? `Anh sẽ ghi nhớ điều Minh Ánh mong muốn: “${escapeHtml(answers.q5)}”.`
         : "Khi nào nghĩ ra điều muốn làm cùng nhau, mình sẽ cùng lên kế hoạch nhé.";
 
       document.getElementById("resultMessage").innerHTML =
-        `Qua những câu trả lời của Minh Ánh, mình hiểu rằng bạn cảm thấy được yêu thương qua <b>${escapeHtml(care)}</b>.<br><br>` +
-        `Một buổi hẹn hò mà bạn thích có thể là <b>${escapeHtml(dateIdea)}</b>. Khi không vui, điều bạn cần là <b>${escapeHtml(support)}</b>.<br><br>` +
+        `Qua những câu trả lời của Minh Ánh, anh hiểu rằng em cảm thấy được yêu thương qua <b>${escapeHtml(care)}</b>.<br><br>` +
+        `Một buổi hẹn hò mà em thích có thể là <b>${escapeHtml(dateIdea)}</b>. Khi không vui, điều em cần là <b>${escapeHtml(support)}</b>.<br><br>` +
         `${future}<br><br>` +
-        `Mình không mong hai đứa lúc nào cũng hoàn hảo. Chỉ mong chúng ta luôn chân thành, biết lắng nghe và chọn cùng nhau cố gắng. <b>Cảm ơn Minh Ánh iu vì đã là một phần đặc biệt trong câu chuyện này. ❤️</b>`;
+        `Anh không mong hai đứa lúc nào cũng hoàn hảo. Anh chỉ mong chúng ta luôn chân thành, biết lắng nghe và chọn cùng nhau cố gắng. <b>Cảm ơn Minh Ánh iu vì đã là một phần đặc biệt trong câu chuyện của anh. ❤️</b>`;
     }
 
     function escapeHtml(value) {
@@ -208,7 +208,7 @@
     }
 
     document.getElementById("acceptBtn").addEventListener("click", () => {
-      alert("Vậy mình cùng tạo thêm thật nhiều kỷ niệm đẹp nhé, Minh Ánh iu! ❤️");
+      alert("Vậy anh với em cùng tạo thêm thật nhiều kỷ niệm đẹp nhé, Minh Ánh iu! ❤️");
     });
 
     document.getElementById("backBtn").addEventListener("click", () => {
