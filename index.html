@@ -112,7 +112,7 @@
       <div class="question">
         <h2>6.Minh Ánh có muốn nhắn nhủ gì với anh không?</h2>
         <p class="hint">Có thể là bất kỳ điều gì em muốn nóiii.</p>
-        <textarea class="text-answer" name="q5" id="q5" placeholder="Điều em muốn nói với anh là..."></textarea>
+        <textarea class="text-answer" name="q6" id="q6" placeholder="Điều em muốn nói với anh là..."></textarea>
       </div>
       <button id="nextBtn" type="button">Tiếp tục</button>
     </section>
@@ -197,11 +197,14 @@
       const future = answers.q5
         ? `Anh sẽ ghi nhớ điều Minh Ánh mong muốn: “${escapeHtml(answers.q5)}”.`
         : "Khi nào nghĩ ra điều muốn làm cùng nhau, mình sẽ cùng lên kế hoạch nhé.";
-
+      const messageForMe = answers.q6
+        ? `Lời nhắn Minh Ánh dành cho anh: “${escapeHtml(answers.q6)}”.`
+        : "Minh Ánh chưa để lại lời nhắn cho anh.";
       document.getElementById("resultMessage").innerHTML =
         `Qua những câu trả lời của Minh Ánh, anh hiểu rằng em cảm thấy được yêu thương qua <b>${escapeHtml(care)}</b>.<br><br>` +
         `Một buổi hẹn hò mà em thích có thể là <b>${escapeHtml(dateIdea)}</b>. Khi không vui, điều em cần là <b>${escapeHtml(support)}</b>.<br><br>` +
         `${future}<br><br>` +
+        `${messageForMe}<br><br>` +
         `Anh không mong hai đứa lúc nào cũng hoàn hảo. Anh chỉ mong chúng ta luôn chân thành, biết lắng nghe và chọn cùng nhau cố gắng. <b>Cảm ơn Minh Ánh iu vì đã là một phần đặc biệt trong câu chuyện của anh. ❤️</b>`;
     }
 
