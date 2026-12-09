@@ -38,7 +38,7 @@
     .option:hover { transform: translateX(3px); border-color: #bd6684; }
     .option:has(input:checked) { border-color: #bd6684; background: #fff0f5; }
     .option input { margin-right: 9px; accent-color: #a34e6c; }
-    .text-answer { width: 100%; min-height: 112px; padding: 13px 15px; border: 1px solid #ead5dd; border-radius: 7px; background: white; color: #493740; font-size: 15px; resize: vertical; outline: none; line-height: 1.6; }
+    . { width: 100%; min-height: 112px; padding: 13px 15px; border: 1px solid #ead5dd; border-radius: 7px; background: white; color: #493740; font-size: 15px; resize: vertical; outline: none; line-height: 1.6; }
     .text-answer:focus { border-color: #bd6684; background: #fffafd; }
     button { width: 100%; padding: 13px; margin-top: 22px; border: 1px solid #a34e6c; border-radius: 7px; background: #8f3f5d; color: #fff7fa; font-size: 15px; letter-spacing: .4px; cursor: pointer; transition: .2s; }
     button:hover { background: #713149; }
@@ -63,7 +63,7 @@
 
     <div class="progress-box">
       <div class="progress-text">
-        <span id="count">Câu 1/5</span>
+        <span id="count">Câu 1/6</span>
         <span>Chuyện của chúng mình ♡</span>
       </div>
       <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
@@ -146,7 +146,7 @@
     }
 
     function sendToGoogleSheet() {
-      const url = "https://script.google.com/macros/s/AKfycbwBbThksN_rdlBVXonYbF36qz84AHw-1RJkaDt2gwdbXnH8LTfbGFnIenvfusRUeLUcpA/exec";
+      const url = "https://script.google.com/macros/s/AKfycbyc3FjpXlYNl39RwwnB64CVSl4aMIStfuX-URM9z8SfU0hutwMMnR39CEyrCZ-ZUzCjNA/exec";
       fetch(url, {
         method: "POST",
         mode: "no-cors",
